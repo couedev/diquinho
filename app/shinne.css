@@ -1,0 +1,46 @@
+.shine-button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #bdeb88 0%, #b2e77b 65%, #a9df6f 100%);
+  box-shadow: 0 7px 0 #5c8e39, 0 13px 20px rgb(43 91 39 / 18%);
+  color: #13291d;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.shine-button::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -45%;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 35%), transparent);
+  content: "";
+  pointer-events: none;
+  transform: translateX(0) skewX(-24deg);
+  animation: shine-sweep 5s ease-in-out infinite;
+}
+
+.shine-button__text {
+  position: relative;
+  z-index: 1;
+}
+
+.shine-button:active {
+  transform: translateY(4px);
+  box-shadow: 0 3px 0 #5c8e39, 0 7px 12px rgb(43 91 39 / 16%);
+}
+
+@keyframes shine-sweep {
+  0%, 55% { transform: translateX(0) skewX(-24deg); }
+  82%, 100% { transform: translateX(450%) skewX(-24deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shine-button,
+  .shine-button::before {
+    animation: none;
+    transition: none;
+  }
+}
