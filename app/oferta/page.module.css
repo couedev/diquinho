@@ -1,0 +1,282 @@
+.offer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  justify-content: safe center;
+  width: 100%;
+  max-width: 760px;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: 48px 16px;
+  text-align: center;
+}
+
+.offer h1 {
+  max-width: 700px;
+  margin: 0;
+  font-size: clamp(28px, 5vw, 38px);
+  font-weight: 700;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.subtitle {
+  margin: 18px 0 0;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.media {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 640px;
+  aspect-ratio: 16 / 9;
+  margin-top: 32px;
+  border: 2px dashed #c6d8bd;
+  border-radius: 18px;
+  background: #f1f8ec;
+  color: #55705a;
+  font-size: 14px;
+}
+
+.mediaIcon {
+  width: 52px;
+  height: 52px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 560px;
+  min-height: 64px;
+  margin-top: 38px;
+  border: 0;
+  font: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.button:focus-visible {
+  outline: 3px solid #264a33;
+  outline-offset: 3px;
+}
+
+.mapsSection {
+  width: 100%;
+  margin-top: 96px;
+  padding-top: 52px;
+  border-top: 1px solid #dce9d6;
+}
+
+.mapsSection h2,
+.receiveSection h2 {
+  max-width: 690px;
+  margin: 0 auto;
+  font-size: clamp(24px, 4vw, 34px);
+  font-weight: 800;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.mapsSection p {
+  margin: 16px auto 0;
+  color: #4b6356;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.mapViewport {
+  width: 100%;
+  margin-top: 32px;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+}
+
+.mapTrack {
+  display: flex;
+  width: max-content;
+  animation: mapScroll 28s linear infinite;
+}
+
+.mapViewport:hover .mapTrack {
+  animation-play-state: paused;
+}
+
+.mapSet {
+  display: flex;
+  flex: none;
+  gap: 16px;
+  margin: 0;
+  padding: 0 16px 0 0;
+  list-style: none;
+}
+
+.mapCard {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 210px;
+  aspect-ratio: 3 / 4;
+  border: 2px dashed #c6d8bd;
+  border-radius: 18px;
+  background: #f1f8ec;
+  color: #55705a;
+}
+
+.mapCardNumber {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .08em;
+}
+
+.mapPlaceholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  font-size: 14px;
+}
+
+.mapPlaceholder svg {
+  width: 48px;
+  height: 48px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.receiveSection {
+  width: 100%;
+  margin-top: 80px;
+  padding-top: 52px;
+  border-top: 1px solid #dce9d6;
+}
+
+.receiveLead {
+  max-width: 630px;
+  margin: 18px auto 0;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.receiveDetails {
+  max-width: 600px;
+  margin: 14px auto 0;
+  color: #4b6356;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.receiveDetails strong {
+  color: #244d32;
+}
+
+.receiveImage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 640px;
+  aspect-ratio: 16 / 9;
+  margin: 32px auto 0;
+  border: 2px dashed #c6d8bd;
+  border-radius: 18px;
+  background: #f1f8ec;
+  color: #55705a;
+  font-size: 14px;
+}
+
+@keyframes mapScroll {
+  to { transform: translateX(-50%); }
+}
+
+@media (max-width: 600px) {
+  .offer {
+    padding: 36px 16px;
+  }
+
+  .subtitle {
+    font-size: 15px;
+  }
+
+  .media {
+    margin-top: 28px;
+  }
+
+  .button {
+    margin-top: 34px;
+    font-size: 17px;
+  }
+
+  .mapsSection {
+    margin-top: 72px;
+    padding-top: 40px;
+  }
+
+  .receiveSection {
+    margin-top: 64px;
+    padding-top: 40px;
+  }
+
+  .receiveLead {
+    font-size: 18px;
+  }
+
+  .receiveDetails {
+    font-size: 15px;
+  }
+
+  .receiveImage {
+    margin-top: 26px;
+  }
+
+  .mapsSection p {
+    font-size: 15px;
+  }
+
+  .mapViewport {
+    margin-top: 26px;
+  }
+
+  .mapCard {
+    width: 180px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mapViewport {
+    overflow-x: auto;
+    mask-image: none;
+  }
+
+  .mapTrack {
+    animation: none;
+  }
+
+  .mapSet[aria-hidden="true"] {
+    display: none;
+  }
+}

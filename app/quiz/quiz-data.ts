@@ -4,5 +4,4 @@ export type QuizAnswers = {
   area?: string;
   conhecimento?: string;
   preocupacao?: string;
-  nome?: string;
 };

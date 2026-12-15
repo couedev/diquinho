@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Mascot } from "../components/mascot";
 import { QUIZ_STORAGE_KEY, type QuizAnswers } from "./quiz-data";
@@ -79,11 +79,10 @@ export default function QuizPage() {
   const router = useRouter();
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<QuizAnswers>({});
-  const [name, setName] = useState("");
   const [loadingProgress, setLoadingProgress] = useState(0);
 
   useEffect(() => {
-    if (step !== 4) return;
+    if (step !== 3) return;
 
     const startedAt = performance.now();
     const progressTimer = window.setInterval(() => {
@@ -107,16 +106,6 @@ export default function QuizPage() {
     setAnswers(nextAnswers);
     sessionStorage.setItem(QUIZ_STORAGE_KEY, JSON.stringify(nextAnswers));
     setStep(step + 1);
-  }
-
-  function submitName(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const trimmedName = name.trim().replace(/\s+/g, " ");
-    if (!trimmedName) return;
-
-    event.currentTarget.querySelector("input")?.blur();
-    setLoadingProgress(0);
-    answer("nome", trimmedName);
   }
 
   if (step === 0) {
@@ -170,25 +159,6 @@ export default function QuizPage() {
   }
 
   if (step === 3) {
-    return (
-      <main className="quiz-screen quiz-screen--name">
-        <div className="quiz-name-mascot"><Mascot withShadow /></div>
-        <div className="quiz-progress" role="progressbar" aria-label="Progresso do quiz" aria-valuemin={0} aria-valuemax={100} aria-valuenow={90}>
-          <span style={{ width: "90%" }} />
-        </div>
-        <h1>Como posso te chamar?</h1>
-        <p>Vou usar seu nome para personalizar sua experiência.</p>
-        <form onSubmit={submitName}>
-          <label htmlFor="quiz-name">Seu primeiro nome</label>
-          <input id="quiz-name" name="nome" type="text" autoComplete="given-name" placeholder="Digite seu nome" maxLength={60} required value={name} onChange={(event) => setName(event.target.value)} />
-          <button className="quiz-name-submit" type="submit" disabled={!name.trim()}>CONTINUAR <span aria-hidden="true">→</span></button>
-        </form>
-        <button className="quiz-back" type="button" onClick={() => setStep(2)}>Voltar</button>
-      </main>
-    );
-  }
-
-  if (step === 4) {
     return (
       <main className="quiz-loading">
         <div className="quiz-loading-mascot"><Mascot withShadow /></div>
