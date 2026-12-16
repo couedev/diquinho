@@ -1,5 +1,6 @@
 import { parseSerejaPaidEvent, parseSerejaRevokedEvent } from "../../../../lib/sereja/paid-event";
 import { verifySerejaSignature } from "../../../../lib/sereja/signature";
+import { createAdminClient, createEmailClient } from "../../../../lib/supabase/admin";
 
 const handledEvents = new Set(["sale.paid", "sale.refunded", "sale.chargeback"]);
 
@@ -96,6 +97,52 @@ export async function POST(request: Request): Promise<Response> {
     }
   } catch {
     return json({ error: "delivery_unavailable" }, 503);
+  }
+
+  try {
+    const admin = createAdminClient();
+
+    if (eventType !== "sale.paid") {
+      const { error } = await admin.rpc("cancel_sereja_sending_email", { p_sale_id: sale.saleId });
+      if (error) throw error;
+      return json({ ok: true });
+    }
+
+    const { data: buyerEmail, error: claimError } = await admin.rpc("claim_sereja_delivery_email", {
+      p_sale_id: sale.saleId,
+    });
+    if (claimError) throw claimError;
+    if (!buyerEmail) {
+      const { data: delivery, error: statusError } = await admin
+        .from("sereja_delivery_emails")
+        .select("status")
+        .eq("sale_id", sale.saleId)
+        .maybeSingle();
+      if (statusError) throw statusError;
+      if (delivery?.status === "sending" || delivery?.status === "failed") {
+        return json({ error: "email_in_progress" }, 503);
+      }
+      return json({ ok: true });
+    }
+
+    const auth = createEmailClient();
+    const { error: emailError } = await auth.auth.signInWithOtp({
+      email: buyerEmail,
+      options: { shouldCreateUser: true },
+    });
+
+    const { error: finishError } = await admin.rpc("finish_sereja_delivery_email", {
+      p_sale_id: sale.saleId,
+      p_succeeded: !emailError,
+    });
+    if (finishError) throw finishError;
+    if (emailError) {
+      console.error("Falha ao solicitar email de acesso no Supabase Auth:", emailError.status);
+      return json({ error: "email_unavailable" }, 503);
+    }
+  } catch (error) {
+    console.error("Falha na entrega do email de acesso:", error instanceof Error ? error.message : "erro desconhecido");
+    return json({ error: "email_unavailable" }, 503);
   }
 
   return json({ ok: true });
