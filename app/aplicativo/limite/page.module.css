@@ -1,0 +1,404 @@
+.page {
+  min-height: 100svh;
+  background: #fff;
+  color: #0b3025;
+}
+
+.content {
+  width: min(100%, 430px);
+  margin: 0 auto;
+  padding: 14px 13px 30px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  padding-bottom: 13px;
+  border-bottom: 1px solid #d9e6d9;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: inherit;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -.55px;
+  text-decoration: none;
+}
+
+.brandMascot {
+  display: grid;
+  width: 35px;
+  height: 35px;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #b5ed80;
+}
+
+.brandMascot svg {
+  width: 30px;
+  height: 31px;
+}
+
+.brandPeriod {
+  color: #224b32;
+}
+
+.yearBadge {
+  padding: 6px 9px;
+  border-radius: 999px;
+  background: #f0f5ef;
+  color: #446451;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.main {
+  padding-top: 22px;
+}
+
+.kicker {
+  margin: 0 0 6px;
+  color: #315c47;
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.main h1 {
+  margin: 0;
+  font-size: clamp(24px, 6vw, 27px);
+  font-weight: 800;
+  letter-spacing: -.75px;
+  line-height: 1.16;
+}
+
+.intro {
+  margin: 7px 0 0;
+  color: #536e67;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.settings {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.settings label,
+.monthGrid label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  color: #0c3024;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.settings select,
+.settings input {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 1px solid #cbded1;
+  border-radius: 10px;
+  background: #fff;
+  color: #153b2c;
+  font: inherit;
+  font-size: 14px;
+}
+
+.fieldHint {
+  margin: 7px 0 0;
+  color: #647b70;
+  font-size: 11.5px;
+  line-height: 1.4;
+}
+
+.conditionNote {
+  margin: 12px 0 0;
+  padding: 11px 12px;
+  border: 1px solid #ecddb0;
+  border-radius: 10px;
+  background: #fff8e5;
+  color: #684d20;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.inputCard,
+.simulationCard {
+  margin-top: 16px;
+  padding: 15px 14px 13px;
+  border: 1px solid #d9e6d9;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.inputCard h2,
+.simulationCard h2 {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.inputCard h2 label {
+  cursor: text;
+}
+
+.moneyInput {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 41px;
+  padding: 0 11px;
+  border: 1px solid #cbded1;
+  border-radius: 10px;
+  background: #fff;
+  color: #42624e;
+}
+
+.moneyInput:focus-within,
+.settings select:focus-visible,
+.settings input:focus-visible {
+  border-color: #397e4b;
+  outline: 2px solid #8ecb94;
+  outline-offset: 1px;
+}
+
+.moneyInput span {
+  flex: 0 0 auto;
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.moneyInput input {
+  width: 100%;
+  min-width: 0;
+  padding: 9px 0 9px 9px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #0d3024;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 750;
+}
+
+.moneyInput input::placeholder {
+  color: #74877a;
+}
+
+.inputCard > p,
+.simulationCard > p:not(.simulationResult) {
+  margin: 7px 0 0;
+  color: #587267;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.modeButton {
+  min-height: 36px;
+  margin-top: 10px;
+  padding: 7px 11px;
+  border: 0;
+  border-radius: 9px;
+  background: #eef5ec;
+  color: #184a2e;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.modeButton:hover {
+  background: #dff0d8;
+}
+
+.monthGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 8px;
+  margin-top: 12px;
+}
+
+.monthGrid .moneyInput {
+  min-height: 38px;
+}
+
+.monthGrid .moneyInput input {
+  font-size: 14px;
+}
+
+.monthTotal {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #d9e6d9;
+  color: #4b6858;
+  font-size: 13px;
+}
+
+.monthTotal strong {
+  color: #0c3024;
+}
+
+.resultCard {
+  margin-top: 12px;
+  padding: 16px 14px 15px;
+  border-radius: 18px;
+  background: #e6f5d9;
+}
+
+.resultOver {
+  background: #fff0df;
+}
+
+.resultCard h2 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.resultAmount {
+  margin: 8px 0 10px;
+  font-size: clamp(30px, 8vw, 34px);
+  font-weight: 850;
+  letter-spacing: -1px;
+  line-height: 1.05;
+}
+
+.progressTrack {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #cfdfc7;
+}
+
+.progressTrack span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #214d37;
+  transition: width 150ms ease;
+}
+
+.resultOver .progressTrack {
+  background: #efd6bd;
+}
+
+.resultOver .progressTrack span {
+  background: #ad5d2d;
+}
+
+.resultStats {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.resultStats p {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  color: #496956;
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.resultStats p:last-child {
+  text-align: right;
+}
+
+.resultStats strong {
+  color: #0d3024;
+  font-size: 12px;
+}
+
+.proratedNote {
+  margin: 10px 0 0;
+  color: #496956;
+  font-size: 11.5px;
+  line-height: 1.4;
+}
+
+.dateError {
+  margin: 12px 0 0;
+  padding: 11px 12px;
+  border: 1px solid #edccba;
+  border-radius: 10px;
+  background: #fff0e8;
+  color: #803f25;
+  font-size: 12px;
+}
+
+.simulationCard {
+  margin-top: 12px;
+}
+
+.simulationCard .moneyInput {
+  margin-top: 9px;
+}
+
+.simulationCard .simulationResult {
+  margin: 9px 0 0;
+  color: #526d5e;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.simulationResult strong {
+  color: #15432b;
+}
+
+.sourceNote {
+  margin: 14px 0 0;
+  color: #597166;
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+
+.sourceNote a {
+  color: #23563b;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.brand:focus-visible,
+.modeButton:focus-visible,
+.sourceNote a:focus-visible {
+  outline: 3px solid #438c45;
+  outline-offset: 3px;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 360px) {
+  .content {
+    padding-inline: 10px;
+  }
+
+  .settings {
+    grid-template-columns: 1fr;
+  }
+}
