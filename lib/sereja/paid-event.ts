@@ -66,7 +66,8 @@ export function parseSerejaPaidEvent(payload: unknown): SerejaPaidSale {
   const externalRef = optionalString(sale.external_ref, "data.sale.external_ref");
   const occurredAt = requiredString(event.created_at, "created_at");
 
-  if (sale.status !== "paid" || payment.status !== "paid") {
+  // A Sereja usa "pago" na venda e "paid" no bloco de pagamento.
+  if ((sale.status !== "paid" && sale.status !== "pago") || payment.status !== "paid") {
     throw new Error("Venda sem pagamento confirmado");
   }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(buyerEmail)) {
