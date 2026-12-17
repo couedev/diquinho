@@ -1,14 +1,113 @@
+"use client";
+
+import { useState, useSyncExternalStore, type MouseEvent } from "react";
+import Image from "next/image";
 import "../shinne.css";
+import { QUIZ_STORAGE_KEY, type QuizAnswers } from "../quiz/quiz-data";
+import { getOfferCopy } from "./offer-copy";
 import styles from "./page.module.css";
 
 const mapSlots = [1, 2, 3, 4];
+const basicBenefits = [
+  "Mais de 60 mapas visuais sobre o MEI",
+  "Explicações simples sobre as mudanças de 2027",
+  "Guias de DAS, nota fiscal, faturamento e prazos",
+  "Busca por assunto para encontrar a resposta certa",
+  "Favoritos para guardar os mapas mais úteis",
+  "Calendário com o próximo vencimento do DAS",
+  "Consulta pelo celular quando quiser",
+];
+const completeExtras = [
+  "Mapas em PDF para salvar ou imprimir",
+  "Calculadora do limite de faturamento do MEI comum",
+  "Faturamento informado pelo total do ano ou mês a mês",
+  "Valor que ainda cabe no limite do ano escolhido",
+  "Simulação de uma venda antes de fechar o negócio",
+  "Cálculo proporcional para quem abriu o MEI no ano",
+  "Consulta ao cenário previsto para o limite de 2027",
+];
+const upcomingBenefits = [
+  "Notificações quando uma regra do MEI mudar",
+  "Chat com o Diquinho para tirar dúvidas",
+];
+const faqItems = [
+  {
+    question: "Posso usar pelo celular?",
+    answer: "Sim. Os guias foram feitos pra consultar direto no celular.",
+  },
+  {
+    question: "Posso imprimir os guias?",
+    answer: "No plano Completo, você pode baixar os materiais disponíveis pra imprimir.",
+  },
+  {
+    question: "Como funciona a calculadora?",
+    answer: "Você informa o faturamento do ano ou preenche mês a mês. A calculadora mostra quanto ainda cabe no seu limite e permite simular uma venda sem alterar o total registrado.",
+  },
+  {
+    question: "O Diquinho substitui um contador?",
+    answer: "Não. É um material educativo pra ajudar você a entender as regras e saber o que conferir no seu caso.",
+  },
+];
+
+function scrollToPlans(event: MouseEvent<HTMLAnchorElement>) {
+  const section = document.getElementById("planos");
+  if (!section) return;
+
+  event.preventDefault();
+  section.scrollIntoView({
+    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+    block: "start",
+  });
+}
+
+function subscribeToQuiz(onChange: () => void) {
+  window.addEventListener("storage", onChange);
+  return () => window.removeEventListener("storage", onChange);
+}
+
+function getStoredQuiz() {
+  try {
+    return sessionStorage.getItem(QUIZ_STORAGE_KEY);
+  } catch {
+    return null;
+  }
+}
+
+function getServerQuiz() {
+  return null;
+}
+
+function parseQuizAnswers(stored: string | null): QuizAnswers {
+  if (!stored) return {};
+
+  try {
+    const parsed: unknown = JSON.parse(stored);
+    if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+      const values = parsed as Record<string, unknown>;
+      return {
+        area: typeof values.area === "string" ? values.area : undefined,
+        conhecimento: typeof values.conhecimento === "string" ? values.conhecimento : undefined,
+        preocupacao: typeof values.preocupacao === "string" ? values.preocupacao : undefined,
+      };
+    }
+  } catch {
+    // A visita direta à oferta continua com a versão padrão.
+  }
+
+  return {};
+}
 
 export default function OfertaPage() {
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const storedQuiz = useSyncExternalStore(subscribeToQuiz, getStoredQuiz, getServerQuiz);
+  const answers = parseQuizAnswers(storedQuiz);
+  const copy = getOfferCopy(answers);
+
   return (
     <main className={styles.offer}>
-      <h1>O que muda para o MEI em 2027? Veja em 60+ mapas visuais.</h1>
+      <h1>{copy.knowledge.headline}</h1>
       <p className={styles.subtitle}>
-        Dentro do app pra <b>consultar quando quiser.</b>
+        {copy.knowledge.subtitle}
       </p>
 
       <div className={styles.media}>
@@ -25,13 +124,21 @@ export default function OfertaPage() {
         <span>Espaço para imagem ou vídeo do app</span>
       </div>
 
-      <button className={`${styles.button} shine-button`} type="button">
+      <a className={`${styles.button} shine-button`} href="#planos" onClick={scrollToPlans}>
         <span className="shine-button__text">QUERO ME ATUALIZAR</span>
-      </button>
+      </a>
+
+      {copy.concern && (
+        <section className={styles.concernSection} aria-labelledby="concern-heading">
+          <p className={styles.concernLabel}>Sobre a sua maior preocupação</p>
+          <h2 id="concern-heading">{copy.concern.headline}</h2>
+          <p>{copy.concern.detail}</p>
+        </section>
+      )}
 
       <section className={styles.mapsSection} aria-labelledby="maps-heading">
         <h2 id="maps-heading">DÚVIDAS DE MEI EXPLICADAS DE FORMA SIMPLES E VISUAL</h2>
-        <p>Veja alguns dos mapas que você vai encontrar no App Doquinho.</p>
+        <p>{copy.knowledge.mapsIntro}</p>
 
         <div className={styles.mapViewport}>
           <div className={styles.mapTrack}>
@@ -57,8 +164,8 @@ export default function OfertaPage() {
       </section>
 
       <section className={styles.receiveSection} aria-labelledby="receive-heading">
-        <h2 id="receive-heading">VEJA O QUE VOCÊ VAI RECEBER NO DOQUINHO</h2>
-        <p className={styles.receiveLead}>Mais de 50 mapas visuais para consultar no app quando quiser!</p>
+        <h2 id="receive-heading">VEJA O QUE VOCÊ VAI RECEBER NO DIQUINHO</h2>
+        <p className={styles.receiveLead}>Mais de 60 mapas visuais para consultar no app quando quiser!</p>
         <p className={styles.receiveDetails}>
           Pesquise por <strong>DAS</strong>, <strong>nota fiscal</strong> e <strong>prazos</strong>. Tudo atualizado para 2027.
         </p>
@@ -76,10 +183,11 @@ export default function OfertaPage() {
           <article className={styles.feature}>
             <div className={styles.featureCopy}>
               <p className={styles.featureLabel}>Calculadora Limite do MEI</p>
-              <h3>Quanto ainda posso faturar este ano?</h3>
+              <h3>Quanto ainda cabe no meu limite?</h3>
               <p>
-                Tá pensando em fechar mais uma venda? Veja quanto ainda cabe no seu limite anual. Informe o total do ano ou preencha mês a mês e simule uma venda sem mexer no faturamento que você já registrou.
+                {copy.area.calculatorIntro}
               </p>
+              <p className={styles.areaLabel}>{copy.area.label}</p>
               <span className={styles.featureBadge}>No plano Completo</span>
             </div>
             <div
@@ -110,23 +218,42 @@ export default function OfertaPage() {
         </div>
       </section>
 
-      <section className={styles.pricingSection} aria-labelledby="pricing-heading">
+      <section className={styles.pricingSection} id="planos" aria-labelledby="pricing-heading">
         <h2 id="pricing-heading">Escolha seu plano</h2>
         <div className={styles.planGrid}>
           <article className={styles.planCard}>
             <h3>Básico</h3>
-            <p>Consulte os guias visuais do Diquinho direto no celular.</p>
-            <div className={styles.priceSpace} aria-hidden="true" />
+            <p className={styles.planDescription}>As respostas essenciais para consultar no dia a dia.</p>
+            <ul className={styles.planBenefits}>
+              {basicBenefits.map((benefit) => (
+                <li key={benefit}><span className={styles.planCheck} aria-hidden="true">✓</span><span>{benefit}</span></li>
+              ))}
+            </ul>
             <span className={styles.planAction}>Quero o Básico</span>
             <p className={styles.planAccess}>Acesso vitalício</p>
           </article>
 
           <article className={`${styles.planCard} ${styles.planCardFeatured}`}>
+            <span className={styles.featuredTag}>RECOMENDADO</span>
             <h3>Completo</h3>
-            <p>
-              Consulte os guias pelo celular, baixe os materiais disponíveis pra imprimir e acompanhe quanto ainda pode faturar com a calculadora Limite do MEI.
-            </p>
-            <div className={styles.priceSpace} aria-hidden="true" />
+            <p className={styles.planDescription}>Tudo para consultar, imprimir e fazer as contas antes de decidir.</p>
+            <ul className={styles.planBenefits}>
+              {basicBenefits.map((benefit) => (
+                <li key={benefit}><span className={styles.planCheck} aria-hidden="true">✓</span><span>{benefit}</span></li>
+              ))}
+            </ul>
+            <p className={styles.planExtrasHeading}>E mais no Completo</p>
+            <ul className={`${styles.planBenefits} ${styles.planExtraBenefits}`}>
+              {completeExtras.map((benefit) => (
+                <li key={benefit}><span className={styles.planCheck} aria-hidden="true">✓</span><span>{benefit}</span></li>
+              ))}
+              {upcomingBenefits.map((benefit) => (
+                <li className={styles.upcomingBenefit} key={benefit}>
+                  <span className={styles.planCheck} aria-hidden="true">✓</span>
+                  <span>{benefit} <span className={styles.upcomingTag}>Em breve</span></span>
+                </li>
+              ))}
+            </ul>
             <span className={`${styles.planAction} ${styles.planActionFeatured} shine-button`}>
               <span className="shine-button__text">Quero o Completo</span>
             </span>
@@ -136,29 +263,44 @@ export default function OfertaPage() {
       </section>
 
       <section className={styles.guaranteeSection} aria-labelledby="guarantee-heading">
-        <h2 id="guarantee-heading">15 dias pra conhecer o Diquinho</h2>
-        <p>Se o Diquinho não fizer sentido pra você, pode pedir o reembolso em até 15 dias após a compra.</p>
+        <div className={styles.guaranteeVisual}>
+          <Image
+            className={styles.guaranteeSeal}
+            src="/garantia-15-dias.png"
+            alt="Selo de garantia de 15 dias com 100% do dinheiro de volta"
+            width={227}
+            height={220}
+          />
+        </div>
+        <div className={styles.guaranteeCopy}>
+          <p className={styles.guaranteeEyebrow}>COMPRA COM TRANQUILIDADE</p>
+          <h2 id="guarantee-heading">Você tem <span>15 dias</span> para conhecer o Diquinho.</h2>
+          <p>Explore os mapas no seu ritmo. Se o Diquinho não fizer sentido para você, peça o reembolso em até 15 dias após a compra.</p>
+        </div>
       </section>
 
       <section className={styles.faqSection} aria-labelledby="faq-heading">
         <h2 id="faq-heading">Perguntas frequentes</h2>
         <div className={styles.faqList}>
-          <div className={styles.faqItem}>
-            <h3>Posso usar pelo celular?</h3>
-            <p>Sim. Os guias foram feitos pra consultar direto no celular.</p>
-          </div>
-          <div className={styles.faqItem}>
-            <h3>Posso imprimir os guias?</h3>
-            <p>No plano Completo, você pode baixar os materiais disponíveis pra imprimir.</p>
-          </div>
-          <div className={styles.faqItem}>
-            <h3>Como funciona a calculadora?</h3>
-            <p>Você informa o faturamento do ano ou preenche mês a mês. A calculadora mostra quanto ainda cabe no seu limite e permite simular uma venda sem alterar o total registrado.</p>
-          </div>
-          <div className={styles.faqItem}>
-            <h3>O Diquinho substitui um contador?</h3>
-            <p>Não. É um material educativo pra ajudar você a entender as regras e saber o que conferir no seu caso.</p>
-          </div>
+          {faqItems.map((item, index) => (
+            <div className={styles.faqItem} key={item.question}>
+              <h3>
+                <button
+                  className={styles.faqQuestion}
+                  type="button"
+                  aria-expanded={openFaq === index}
+                  aria-controls={`faq-answer-${index}`}
+                  onClick={() => setOpenFaq((current) => current === index ? null : index)}
+                >
+                  <span>{item.question}</span>
+                  <span className={styles.faqToggleIcon} aria-hidden="true">{openFaq === index ? "−" : "+"}</span>
+                </button>
+              </h3>
+              <div className={styles.faqAnswer} id={`faq-answer-${index}`} hidden={openFaq !== index}>
+                <p>{item.answer}</p>
+              </div>
+            </div>
+          ))}
         </div>
       </section>
 

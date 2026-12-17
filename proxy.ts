@@ -46,5 +46,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/aplicativo/:path*", "/entrar", "/auth/confirm"],
+  matcher: ["/aplicativo/:path*", "/entrar"],
 };
