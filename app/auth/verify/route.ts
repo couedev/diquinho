@@ -3,6 +3,7 @@ import { createSessionClient } from "../../../lib/supabase/server";
 
 export async function POST(request: NextRequest) {
   const errorDestination = new URL("/entrar?erro=link", request.url);
+  const connectionDestination = new URL("/entrar?erro=conexao", request.url);
   const successDestination = new URL("/aplicativo", request.url);
   let tokenHash: FormDataEntryValue | null;
   let type: FormDataEntryValue | null;
@@ -23,12 +24,17 @@ export async function POST(request: NextRequest) {
     const supabase = await createSessionClient();
     const { error } = await supabase.auth.verifyOtp({ token_hash: tokenHash, type: "email" });
     if (error) {
-      console.warn("Link de acesso recusado pelo Supabase Auth:", { code: error.code, status: error.status });
-      return NextResponse.redirect(errorDestination, { status: 303 });
+      console.warn("Falha ao verificar link no Supabase Auth:", {
+        name: error.name,
+        code: error.code,
+        status: error.status,
+        message: error.status === 0 ? error.message : undefined,
+      });
+      return NextResponse.redirect(error.status === 0 ? connectionDestination : errorDestination, { status: 303 });
     }
     return NextResponse.redirect(successDestination, { status: 303 });
   } catch (error) {
     console.error("Falha ao confirmar acesso:", error instanceof Error ? error.name : "erro desconhecido");
-    return NextResponse.redirect(errorDestination, { status: 303 });
+    return NextResponse.redirect(connectionDestination, { status: 303 });
   }
 }

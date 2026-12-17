@@ -27,6 +27,7 @@ export function LoginForm() {
   return (
     <>
       {params.get("erro") === "link" && <p className={styles.notice}>Não foi possível validar este link. Solicite outro abaixo.</p>}
+      {params.get("erro") === "conexao" && <p className={styles.notice}>Não foi possível conectar ao serviço de acesso. Tente novamente em instantes. Se continuar, solicite outro link.</p>}
       <form onSubmit={submit} className={styles.form}>
         <label htmlFor="email">Email da compra</label>
         <input id="email" type="email" autoComplete="email" required maxLength={254} value={email} onChange={(event) => setEmail(event.target.value)} placeholder="voce@exemplo.com" />
