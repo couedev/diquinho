@@ -6,7 +6,7 @@ const mapSlots = [1, 2, 3, 4];
 export default function OfertaPage() {
   return (
     <main className={styles.offer}>
-      <h1>O que muda para o MEI em 2027? Veja em 50+ mapas visuais.</h1>
+      <h1>O que muda para o MEI em 2027? Veja em 60+ mapas visuais.</h1>
       <p className={styles.subtitle}>
         Dentro do app pra <b>consultar quando quiser.</b>
       </p>
@@ -71,7 +71,105 @@ export default function OfertaPage() {
           </svg>
           <span>Espaço para imagem dos mapas</span>
         </div>
+
+        <div className={styles.featureList}>
+          <article className={styles.feature}>
+            <div className={styles.featureCopy}>
+              <p className={styles.featureLabel}>Calculadora Limite do MEI</p>
+              <h3>Quanto ainda posso faturar este ano?</h3>
+              <p>
+                Tá pensando em fechar mais uma venda? Veja quanto ainda cabe no seu limite anual. Informe o total do ano ou preencha mês a mês e simule uma venda sem mexer no faturamento que você já registrou.
+              </p>
+              <span className={styles.featureBadge}>No plano Completo</span>
+            </div>
+            <div
+              className={styles.phonePlaceholder}
+              role="img"
+              aria-label="Espaço reservado para print da calculadora com uma venda simulada"
+            >
+              <span>Print da calculadora<br />com venda simulada</span>
+            </div>
+          </article>
+
+          <article className={styles.feature}>
+            <div className={styles.featureCopy}>
+              <p className={styles.featureLabel}>Calendário MEI</p>
+              <h3>Quando vence meu próximo DAS?</h3>
+              <p>
+                Abra o calendário e veja de cara a data do próximo pagamento e a qual mês a guia se refere.
+              </p>
+            </div>
+            <div
+              className={styles.phonePlaceholder}
+              role="img"
+              aria-label="Espaço reservado para print do calendário com o próximo vencimento em destaque"
+            >
+              <span>Print do calendário<br />com próximo vencimento</span>
+            </div>
+          </article>
+        </div>
       </section>
+
+      <section className={styles.pricingSection} aria-labelledby="pricing-heading">
+        <h2 id="pricing-heading">Escolha seu plano</h2>
+        <div className={styles.planGrid}>
+          <article className={styles.planCard}>
+            <h3>Básico</h3>
+            <p>Consulte os guias visuais do Diquinho direto no celular.</p>
+            <div className={styles.priceSpace} aria-hidden="true" />
+            <span className={styles.planAction}>Quero o Básico</span>
+            <p className={styles.planAccess}>Acesso vitalício</p>
+          </article>
+
+          <article className={`${styles.planCard} ${styles.planCardFeatured}`}>
+            <h3>Completo</h3>
+            <p>
+              Consulte os guias pelo celular, baixe os materiais disponíveis pra imprimir e acompanhe quanto ainda pode faturar com a calculadora Limite do MEI.
+            </p>
+            <div className={styles.priceSpace} aria-hidden="true" />
+            <span className={`${styles.planAction} ${styles.planActionFeatured} shine-button`}>
+              <span className="shine-button__text">Quero o Completo</span>
+            </span>
+            <p className={styles.planAccess}>Acesso vitalício</p>
+          </article>
+        </div>
+      </section>
+
+      <section className={styles.guaranteeSection} aria-labelledby="guarantee-heading">
+        <h2 id="guarantee-heading">15 dias pra conhecer o Diquinho</h2>
+        <p>Se o Diquinho não fizer sentido pra você, pode pedir o reembolso em até 15 dias após a compra.</p>
+      </section>
+
+      <section className={styles.faqSection} aria-labelledby="faq-heading">
+        <h2 id="faq-heading">Perguntas frequentes</h2>
+        <div className={styles.faqList}>
+          <div className={styles.faqItem}>
+            <h3>Posso usar pelo celular?</h3>
+            <p>Sim. Os guias foram feitos pra consultar direto no celular.</p>
+          </div>
+          <div className={styles.faqItem}>
+            <h3>Posso imprimir os guias?</h3>
+            <p>No plano Completo, você pode baixar os materiais disponíveis pra imprimir.</p>
+          </div>
+          <div className={styles.faqItem}>
+            <h3>Como funciona a calculadora?</h3>
+            <p>Você informa o faturamento do ano ou preenche mês a mês. A calculadora mostra quanto ainda cabe no seu limite e permite simular uma venda sem alterar o total registrado.</p>
+          </div>
+          <div className={styles.faqItem}>
+            <h3>O Diquinho substitui um contador?</h3>
+            <p>Não. É um material educativo pra ajudar você a entender as regras e saber o que conferir no seu caso.</p>
+          </div>
+        </div>
+      </section>
+
+      <footer className={styles.footer}>
+        <strong>Diquinho para MEI</strong>
+        <div className={styles.footerItems}>
+          <span>Suporte</span>
+          <span>Termos de uso</span>
+          <span>Política de privacidade</span>
+        </div>
+      </footer>
     </main>
   );
 }

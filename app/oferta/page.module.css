@@ -209,6 +209,242 @@
   font-size: 14px;
 }
 
+.featureList {
+  width: 100%;
+  margin-top: 72px;
+}
+
+.feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px;
+  align-items: center;
+  gap: 40px;
+  width: 100%;
+  padding: 40px 0;
+  border-top: 1px solid #dce9d6;
+  text-align: left;
+}
+
+.featureCopy {
+  min-width: 0;
+}
+
+.featureLabel {
+  margin: 0 0 12px;
+  color: #397046;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.feature h3 {
+  margin: 0;
+  font-size: clamp(22px, 3vw, 28px);
+  font-weight: 800;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.featureCopy > p:not(.featureLabel) {
+  margin: 16px 0 0;
+  color: #4b6356;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.featureBadge {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: #e1f2d3;
+  color: #244d32;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.phonePlaceholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 9 / 19;
+  padding: 20px;
+  border: 2px dashed #c6d8bd;
+  border-radius: 28px;
+  background: #f1f8ec;
+  color: #55705a;
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.pricingSection,
+.faqSection {
+  width: 100%;
+  margin-top: 48px;
+  padding-top: 52px;
+  border-top: 1px solid #dce9d6;
+}
+
+.pricingSection h2,
+.guaranteeSection h2,
+.faqSection h2 {
+  margin: 0;
+  font-size: clamp(24px, 4vw, 34px);
+  font-weight: 800;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.planGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  width: 100%;
+  margin-top: 32px;
+  align-items: stretch;
+}
+
+.planCard {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 28px;
+  border: 1px solid #dce9d6;
+  border-radius: 20px;
+  background: #fff;
+  text-align: left;
+}
+
+.planCardFeatured {
+  border: 2px solid #78b56a;
+  background: #f1f8ec;
+  box-shadow: 0 12px 28px rgb(43 91 39 / 10%);
+}
+
+.planCard h3 {
+  margin: 0;
+  color: #244d32;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.planCard > p:not(.planAccess) {
+  flex: 1;
+  margin: 16px 0 0;
+  color: #4b6356;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.priceSpace {
+  height: 48px;
+  flex: none;
+  margin-top: 24px;
+}
+
+.planAction {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 12px 16px;
+  border: 1px solid #8fbe83;
+  border-radius: 999px;
+  background: #e7f4dc;
+  color: #244d32;
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.planActionFeatured {
+  border: 0;
+  background: linear-gradient(180deg, #bdeb88 0%, #b2e77b 65%, #a9df6f 100%);
+}
+
+.planAccess {
+  margin: 18px 0 0;
+  color: #4b6356;
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.guaranteeSection {
+  width: 100%;
+  margin-top: 80px;
+  padding: 36px 32px;
+  border: 1px solid #dce9d6;
+  border-radius: 20px;
+  background: #f1f8ec;
+}
+
+.guaranteeSection p {
+  max-width: 570px;
+  margin: 16px auto 0;
+  color: #4b6356;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.faqSection {
+  margin-top: 80px;
+}
+
+.faqList {
+  margin-top: 28px;
+  text-align: left;
+}
+
+.faqItem {
+  padding: 22px 0;
+  border-top: 1px solid #dce9d6;
+}
+
+.faqItem h3 {
+  margin: 0;
+  color: #244d32;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.faqItem p {
+  margin: 9px 0 0;
+  color: #4b6356;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  width: 100%;
+  margin-top: 72px;
+  padding-top: 24px;
+  border-top: 1px solid #dce9d6;
+  color: #4b6356;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.footer strong {
+  color: #244d32;
+  font-size: 16px;
+}
+
+.footerItems {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+}
+
 @keyframes mapScroll {
   to { transform: translateX(-50%); }
 }
@@ -251,6 +487,67 @@
 
   .receiveImage {
     margin-top: 26px;
+  }
+
+  .featureList {
+    margin-top: 56px;
+  }
+
+  .feature {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    padding: 32px 0;
+  }
+
+  .featureCopy > p:not(.featureLabel) {
+    font-size: 15px;
+  }
+
+  .phonePlaceholder {
+    width: min(100%, 200px);
+    margin: 0 auto;
+  }
+
+  .pricingSection,
+  .faqSection {
+    margin-top: 40px;
+    padding-top: 40px;
+  }
+
+  .planGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    margin-top: 26px;
+  }
+
+  .planCard {
+    padding: 24px;
+  }
+
+  .planCard > p:not(.planAccess),
+  .faqItem p {
+    font-size: 15px;
+  }
+
+  .priceSpace {
+    height: 36px;
+  }
+
+  .guaranteeSection {
+    margin-top: 64px;
+    padding: 32px 24px;
+  }
+
+  .guaranteeSection p {
+    font-size: 15px;
+  }
+
+  .faqSection {
+    margin-top: 64px;
+  }
+
+  .footer {
+    margin-top: 56px;
   }
 
   .mapsSection p {
