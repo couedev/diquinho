@@ -1,8 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Check, Clipboard, Download, Share2, X } from "lucide-react";
-import { Mascot } from "../components/mascot";
+import { Beer, BookOpen, Check, Clipboard, Download, Share2, Video, X } from "lucide-react";
 import styles from "./install-prompt.module.css";
 
 type BeforeInstallPromptEvent = Event & {
@@ -11,6 +10,7 @@ type BeforeInstallPromptEvent = Event & {
 };
 
 type Platform = "android" | "ios-safari" | "ios-other" | null;
+const dismissKey = "cerveja-pao-install-dismissed";
 
 function getPlatform(): Platform {
   const navigator = window.navigator;
@@ -49,7 +49,7 @@ export function InstallPrompt() {
     const frame = window.requestAnimationFrame(() => {
       setPlatform(getPlatform());
       setStandalone(isStandalone());
-      setDismissed(window.sessionStorage.getItem("diquinho-install-dismissed") === "true");
+      setDismissed(window.sessionStorage.getItem(dismissKey) === "true");
     });
 
     function handleDisplayModeChange() {
@@ -79,7 +79,7 @@ export function InstallPrompt() {
   }, []);
 
   const dismiss = useCallback(() => {
-    window.sessionStorage.setItem("diquinho-install-dismissed", "true");
+    window.sessionStorage.setItem(dismissKey, "true");
     setDismissed(true);
   }, []);
 
@@ -166,18 +166,26 @@ export function InstallPrompt() {
     <div className={styles.backdrop}>
       <section ref={dialogRef} className={styles.dialog} role="dialog" aria-modal="true" aria-labelledby="install-title" aria-describedby="install-description">
         <div className={styles.hero}>
-          <button ref={closeRef} className={styles.close} type="button" onClick={dismiss} aria-label="Fechar aviso de instalação">
-            <X size={20} aria-hidden="true" />
-          </button>
-          <span className={styles.mascot}><Mascot /></span>
-          <span className={styles.eyebrow}>DIQUINHO NO SEU CELULAR</span>
-          <h2 id="install-title">Seu MEI mais simples, sempre por perto.</h2>
-          <p id="install-description">Instale o aplicativo e acesse suas ferramentas direto da tela inicial.</p>
+          <div className={styles.heroTop}>
+            <span className={styles.appIcon}><Beer size={26} strokeWidth={1.8} aria-hidden="true" /></span>
+            <span className={styles.appName}>Cerveja de Pão<span>.</span></span>
+            <button ref={closeRef} className={styles.close} type="button" onClick={dismiss} aria-label="Fechar aviso de instalação">
+              <X size={20} aria-hidden="true" />
+            </button>
+          </div>
+          <span className={styles.eyebrow}>LEVE COM VOCÊ</span>
+          <h2 id="install-title">Suas receitas na tela inicial do celular.</h2>
+          <p id="install-description">Instale o aplicativo para abrir o passo a passo e os vídeos sempre que quiser.</p>
+          <div className={styles.heroBenefits} aria-label="Conteúdo do aplicativo">
+            <span><BookOpen size={15} aria-hidden="true" /> Receitas</span>
+            <span><Video size={15} aria-hidden="true" /> Vídeos</span>
+          </div>
         </div>
 
         <div className={styles.content}>
           {isIos ? (
             <>
+              <p className={styles.instructionsTitle}>Instale em dois passos</p>
               {platform === "ios-other" && (
                 <div className={styles.browserNotice}>
                   <p>Abra esta página no Safari para instalar o aplicativo.</p>
@@ -188,23 +196,24 @@ export function InstallPrompt() {
                   {copyError && <span className={styles.error} role="alert">Não foi possível copiar o link.</span>}
                 </div>
               )}
-              <p className={styles.instructionsTitle}>Como instalar no iPhone</p>
               <div className={styles.step}>
-                <span className={styles.stepIcon}><Share2 size={18} aria-hidden="true" /></span>
-                <p><strong>1. Toque em Compartilhar</strong><span>Use o botão de compartilhamento do Safari.</span></p>
+                <span className={styles.stepNumber}>01</span>
+                <span className={styles.stepIcon}><Share2 size={19} aria-hidden="true" /></span>
+                <p><strong>Toque em Compartilhar</strong><span>Use o botão de compartilhamento do Safari.</span></p>
               </div>
               <div className={styles.step}>
-                <span className={styles.stepIcon}><Download size={18} aria-hidden="true" /></span>
-                <p><strong>2. Adicione à Tela de Início</strong><span>Se aparecer “Abrir como App da Web”, deixe ativado. Depois toque em Adicionar.</span></p>
+                <span className={styles.stepNumber}>02</span>
+                <span className={styles.stepIcon}><Download size={19} aria-hidden="true" /></span>
+                <p><strong>Adicione à Tela de Início</strong><span>Se aparecer “Abrir como App da Web”, deixe ativado. Depois toque em Adicionar.</span></p>
               </div>
-              <button className={styles.secondaryButton} type="button" onClick={dismiss}>Entendi</button>
+              <button className={styles.primaryButton} type="button" onClick={dismiss}>Entendi</button>
             </>
           ) : (
             <>
-              <p className={styles.androidCopy}>Toque no botão abaixo para adicionar o Diquinho à tela inicial do seu celular.</p>
+              <p className={styles.androidCopy}>Adicione Cerveja de Pão à tela inicial do seu celular.</p>
               <button className={styles.primaryButton} type="button" onClick={install} disabled={installing}>
                 <Download size={18} aria-hidden="true" />
-                {installing ? "Abrindo instalação..." : "Instalar aplicativo"}
+                {installing ? "Abrindo instalação..." : "Instalar no celular"}
               </button>
               {installError && <p className={styles.error} role="alert">Não foi possível abrir a instalação. Tente novamente.</p>}
               <button className={styles.secondaryButton} type="button" onClick={dismiss}>Agora não</button>

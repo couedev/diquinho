@@ -4,237 +4,183 @@
   width: min(100% - 10px, 390px);
   min-height: calc(100svh - 10px);
   margin: 5px auto;
-  overflow: hidden;
-  border: 1px solid #d9e5d9;
+  overflow: clip;
+  border: 1px solid #ead6a9;
   border-radius: 25px;
-  background: #fff;
-  color: #0b2722;
-  box-shadow: 0 8px 28px rgb(42 83 48 / 5%);
+  background: #fffaf0;
+  color: #382817;
+  box-shadow: 0 8px 28px rgb(124 91 26 / 8%);
 }
 
-.header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 14px 14px 0;
-}
+.header { padding: 16px 16px 0; }
 
 .brand {
   display: flex;
   align-items: center;
   gap: 10px;
+  color: #51360c;
   font-size: 18px;
-  font-weight: 700;
-  letter-spacing: -0.45px;
+  font-weight: 800;
+  letter-spacing: -.5px;
 }
 
-.brandMascot {
+.brandIcon,
+.sectionIcon {
   display: grid;
-  width: 40px;
-  height: 40px;
+  flex: none;
   place-items: center;
-  overflow: hidden;
-  border-radius: 13px;
-  background: #b5ed80;
+  background: #ffdf8d;
+  color: #825607;
 }
 
-.brandMascot svg {
-  width: 34px;
-  height: 35px;
-}
-
-.brandPeriod {
-  color: #224b32;
-}
-
-.notification {
-  display: grid;
-  width: 22px;
-  height: 22px;
-  place-items: center;
-}
-
-.notification svg {
-  width: 18px;
-  height: 18px;
-}
-
-.main {
-  flex: 1;
-  padding: 17px 12px 20px;
-}
+.brandIcon { width: 40px; height: 40px; border-radius: 13px; }
+.brandPeriod { color: #cf8f12; }
+.main { flex: 1; padding: 24px 16px 30px; }
 
 .greeting h1 {
-  margin: 0;
-  font-size: 20px;
-  font-weight: 650;
-  line-height: 1.3;
-  letter-spacing: -0.55px;
-}
-
-.greeting h1 span {
-  display: inline-block;
-  margin-left: 3px;
-  font-size: 18px;
-  vertical-align: 1px;
-}
-
-.greeting p {
-  margin: 5px 0 13px;
-  color: #587065;
-  font-size: 13px;
-  line-height: 1.45;
-}
-
-.conversation {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 76px;
-  grid-template-rows: 1fr auto;
-  min-height: 168px;
-  padding: 14px 12px 12px;
-  border-radius: 17px;
-  background: #e9f7dc;
-}
-
-.conversationCopy {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  min-width: 0;
-}
-
-.conversationCopy h2 {
-  margin: 0;
-  font-size: 16px;
-  font-weight: 650;
-  line-height: 1.55;
-}
-
-.conversationCopy p {
-  max-width: 185px;
-  margin: 10px 0 8px;
-  color: #526e56;
-  font-size: 11.5px;
-  line-height: 1.35;
-}
-
-.conversationMascot {
-  align-self: center;
-  width: 70px;
-  height: 72px;
-  margin: 0 0 4px 1px;
-}
-
-.conversationMascot svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.conversationButton {
-  display: grid;
-  grid-column: 1 / -1;
-  min-height: 36px;
-  place-items: center;
-  border-radius: 11px;
-  background: #204d36;
-  color: white;
-  font-size: 13px;
-  font-weight: 650;
-}
-
-.tools {
-  margin-top: 16px;
-}
-
-.tools h2 {
-  margin: 0 0 13px;
-  font-size: 14px;
-  font-weight: 650;
-  line-height: 1.4;
-}
-
-.toolGrid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-}
-
-.toolCard {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 9px;
-  min-height: 74px;
-  padding: 10px 11px;
-  border: 1px solid #dfe9df;
-  border-radius: 13px;
-  background: #fff;
-  font-size: 13px;
-  font-weight: 600;
+  margin: 7px 0 0;
+  font-size: 24px;
+  font-weight: 800;
   line-height: 1.2;
-  color: inherit;
+  letter-spacing: -.5px;
+  text-wrap: balance;
+}
+
+.eyebrow,
+.sectionEyebrow,
+.featureLabel,
+.cardTag {
+  color: #9a6508;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .1em;
+  line-height: 1.3;
+}
+
+.greeting p { margin: 10px 0 0; color: #715a3d; font-size: 13px; line-height: 1.5; }
+
+.feature {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-top: 24px;
+  padding: 22px;
+  border: 1px solid #ebc871;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #fff1c4, #ffe29a);
+  box-shadow: 0 10px 24px rgb(148 98 13 / 9%);
+}
+
+.featureIcon {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  margin-bottom: 18px;
+  border-radius: 15px;
+  background: #fff9e9;
+  color: #95620a;
+}
+
+.feature h2 {
+  margin: 8px 0 0;
+  color: #4d320b;
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.22;
+  text-wrap: balance;
+}
+
+.feature p { margin: 10px 0 0; color: #6c4f28; font-size: 13px; line-height: 1.5; }
+
+.featureButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  margin-top: 20px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffe076, #f5bd29);
+  box-shadow: 0 4px 0 #b47c0c;
+  color: #3b2907;
+  font-size: 13px;
+  font-weight: 800;
   text-decoration: none;
 }
 
-a.toolCard:hover {
-  border-color: #95c881;
-  background: #f9fff5;
+.contentSection { margin-top: 30px; scroll-margin-top: 16px; }
+.sectionHeading { display: flex; align-items: center; gap: 10px; }
+.sectionIcon { width: 40px; height: 40px; border-radius: 12px; background: #fff0c6; }
+
+.sectionHeading h2 {
+  margin: 3px 0 0;
+  color: #51360c;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.2;
 }
 
-a.toolCard:focus-visible,
-a.navItem:focus-visible {
-  outline: 3px solid #438c45;
-  outline-offset: 2px;
-}
+.sectionIntro { margin: 12px 0 16px; color: #715a3d; font-size: 13px; line-height: 1.5; }
+.contentList { display: grid; gap: 10px; }
 
-.toolCard svg {
-  width: 18px;
-  height: 18px;
-  color: #408a4d;
-}
-
-.news {
-  min-height: 85px;
-  margin-top: 12px;
-  padding: 12px;
-  border-radius: 13px;
-  background: #f4f6f5;
-}
-
-.news h2 {
-  display: flex;
+.contentCard {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: 12px;
   align-items: center;
-  gap: 8px;
-  margin: 0;
-  font-size: 14px;
-  font-weight: 650;
-  line-height: 1.4;
+  padding: 10px;
+  border: 1px solid #e9d6aa;
+  border-radius: 16px;
+  background: #fffefa;
 }
 
-.news h2 svg {
-  width: 17px;
-  height: 17px;
-  color: #418a51;
+.recipePlaceholder,
+.videoPlaceholder {
+  display: grid;
+  place-items: center;
+  border: 1.5px dashed #dcb85b;
+  background: linear-gradient(135deg, #fff9e9, #ffedb9);
+  color: #a87512;
 }
 
-.news p {
-  max-width: 250px;
-  margin: 11px 0 0;
-  color: #61776d;
-  font-size: 11.5px;
-  line-height: 1.35;
+.recipePlaceholder { width: 84px; height: 84px; border-radius: 11px; font-size: 25px; }
+
+.cardCopy h3,
+.videoCard h3 {
+  margin: 5px 0 0;
+  color: #4c3411;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.3;
 }
+
+.cardCopy p,
+.videoCard p { margin: 5px 0 0; color: #78644a; font-size: 11px; line-height: 1.4; }
+.videoGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+
+.videoCard {
+  min-width: 0;
+  padding: 9px 9px 14px;
+  border: 1px solid #e9d6aa;
+  border-radius: 16px;
+  background: #fffefa;
+}
+
+.videoPlaceholder { width: 100%; aspect-ratio: 4 / 5; margin-bottom: 12px; border-radius: 11px; }
 
 .navigation {
+  position: sticky;
+  bottom: 0;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 2px;
-  min-height: 66px;
-  margin: 0 12px;
-  padding: 13px 0 8px;
-  border-top: 1px solid #e1e7e2;
+  min-height: 67px;
+  margin-top: auto;
+  padding: 11px 12px 7px;
+  border-top: 1px solid #ead6a9;
+  background: #fffaf0;
 }
 
 .navItem {
@@ -243,28 +189,19 @@ a.navItem:focus-visible {
   align-items: center;
   justify-content: center;
   gap: 4px;
-  color: #82968d;
-  font-size: 10px;
+  color: #815f2e;
+  font-size: 11px;
+  font-weight: 700;
   line-height: 1.2;
   text-decoration: none;
 }
 
-.navItem svg {
-  width: 18px;
-  height: 18px;
-}
-
-.navItemCurrent {
-  color: #4a9559;
-}
+.featureButton:focus-visible,
+.navItem:focus-visible { outline: 3px solid #8c5c00; outline-offset: 3px; }
 
 @media (max-width: 350px) {
-  .conversation {
-    grid-template-columns: minmax(0, 1fr) 70px;
-  }
-
-  .conversationMascot {
-    width: 64px;
-    height: 66px;
-  }
+  .main { padding-right: 12px; padding-left: 12px; }
+  .feature { padding: 18px; }
+  .contentCard { grid-template-columns: 72px minmax(0, 1fr); }
+  .recipePlaceholder { width: 72px; height: 72px; }
 }

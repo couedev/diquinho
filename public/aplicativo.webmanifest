@@ -1,14 +1,14 @@
 {
   "id": "/aplicativo",
-  "name": "Diquinho",
-  "short_name": "Diquinho",
-  "description": "Seu espaço para acompanhar o MEI de um jeito mais simples.",
+  "name": "Cerveja de Pão",
+  "short_name": "Cerveja de Pão",
+  "description": "Receitas e vídeos da bebida russa de pão.",
   "lang": "pt-BR",
   "start_url": "/aplicativo",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#f8fcf5",
-  "theme_color": "#f8fcf5",
+  "background_color": "#fffaf0",
+  "theme_color": "#fffaf0",
   "icons": [
     {
       "src": "/icon/icon-diquinho-192.png",

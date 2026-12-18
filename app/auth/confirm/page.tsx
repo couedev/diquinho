@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { Mascot } from "../../components/mascot";
+import { Beer } from "lucide-react";
 import styles from "../../entrar/page.module.css";
 
 export const metadata: Metadata = {
-  title: "Confirmar acesso | Diquinho",
+  title: "Confirmar acesso | Cerveja de Pão",
   robots: { index: false, follow: false },
 };
 
@@ -35,11 +35,12 @@ export default function ConfirmPage({ searchParams }: { searchParams: Promise<Co
     <main className={styles.screen}>
       <section className={styles.card}>
         <div className={styles.brand}>
-          <span className={styles.mascot}><Mascot /></span>
-          <span>diquinho<span className={styles.dot}>.</span></span>
+          <span className={styles.brandIcon}><Beer size={26} strokeWidth={1.8} aria-hidden="true" /></span>
+          <span>Cerveja de Pão<span className={styles.dot}>.</span></span>
         </div>
+        <span className={styles.eyebrow}>SUA ÁREA DE RECEITAS</span>
         <h1>Confirme seu acesso</h1>
-        <p>Clique no botão para entrar no aplicativo. O link do email só será usado agora.</p>
+        <p>Clique no botão para abrir suas receitas e vídeos. O link do email só será usado agora.</p>
         <Suspense fallback={<p>Preparando seu acesso...</p>}>
           <ConfirmForm searchParams={searchParams} />
         </Suspense>
