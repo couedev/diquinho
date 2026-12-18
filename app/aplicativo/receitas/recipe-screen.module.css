@@ -108,6 +108,21 @@
   text-align: right;
 }
 
+.hero .planningNote {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 12px 0 4px;
+  padding: 12px;
+  border-radius: 12px;
+  background: #fff3d3;
+  color: #694813;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.planningNote svg { flex: none; margin-top: 1px; color: #a67415; }
+
 .section { margin-top: 32px; }
 
 .section h2 {

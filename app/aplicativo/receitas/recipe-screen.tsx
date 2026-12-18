@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Moon } from "lucide-react";
 import { AppShell } from "../app-shell";
 import type { Recipe, RecipeImage } from "./recipe-data";
 import styles from "./recipe-screen.module.css";
@@ -32,7 +32,7 @@ export function RecipeScreen({ recipe }: { recipe: Recipe }) {
 
       {process.env.NODE_ENV === "development" && recipe.status === "draft" && (
         <aside className={styles.draftNotice}>
-          Prévia de desenvolvimento: receita ainda não validada. Confirme quantidades, rendimento, tempos e instruções antes de publicar.
+          Prévia de desenvolvimento: receita ainda não validada. Confirme quantidades, rendimento, tempo total, faixa de fermentação e instruções antes de publicar.
         </aside>
       )}
 
@@ -52,6 +52,7 @@ export function RecipeScreen({ recipe }: { recipe: Recipe }) {
               </div>
             ))}
           </dl>
+          {recipe.planningNote && <p className={styles.planningNote}><Moon size={18} aria-hidden="true" /><span>{recipe.planningNote}</span></p>}
         </header>
 
         <section className={styles.section} aria-labelledby="ingredients-heading">
