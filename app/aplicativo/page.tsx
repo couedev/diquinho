@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Apple, ArrowRight, Beer, BookOpen, Play, Sprout, Video } from "lucide-react";
+import { Apple, ArrowRight, Beer, BookOpen, Sprout, Video } from "lucide-react";
 import { AppShell } from "./app-shell";
 import { kvassAppleRecipe, kvassBeetRecipe, kvassBerryRecipe, kvassClassicRecipe, kvassDarkRecipe } from "./receitas/recipe-data";
+import { VideoGallery } from "./video-gallery";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -78,21 +79,8 @@ export default function AplicativoPage() {
               <h2 id="videos-heading">Vídeos</h2>
             </div>
           </div>
-          <p className={styles.sectionIntro}>Aqui você vai encontrar vídeos rápidos das receitas e resultados de outras pessoas.</p>
-          <div className={styles.videoGrid}>
-            <article className={styles.videoCard}>
-              <div className={styles.videoPlaceholder} role="img" aria-label="Espaço reservado para vídeos rápidos das receitas"><Play size={28} fill="currentColor" aria-hidden="true" /></div>
-              <span className={styles.cardTag}>PLANO COMPLETO</span>
-              <h3>Vídeos rápidos</h3>
-              <p>O preparo explicado em vídeo.</p>
-            </article>
-            <article className={styles.videoCard}>
-              <div className={styles.videoPlaceholder} role="img" aria-label="Espaço reservado para vídeos de outras pessoas"><Play size={28} fill="currentColor" aria-hidden="true" /></div>
-              <span className={styles.cardTag}>PLANO COMPLETO</span>
-              <h3>Feito por outras pessoas</h3>
-              <p>Veja como ficaram as receitas.</p>
-            </article>
-          </div>
+          <p className={styles.sectionIntro}>Assista aos vídeos selecionados no TikTok e no YouTube Shorts. Deslize para ver todos.</p>
+          <VideoGallery />
         </section>
     </AppShell>
   );
