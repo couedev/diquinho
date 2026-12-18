@@ -148,7 +148,7 @@
 .mapTrack {
   display: flex;
   width: max-content;
-  animation: mapScroll 28s linear infinite;
+  animation: mapScroll 56s linear infinite;
 }
 
 .mapViewport:hover .mapTrack {
@@ -157,6 +157,7 @@
 
 .mapSet {
   display: flex;
+  align-items: center;
   flex: none;
   gap: 16px;
   margin: 0;
@@ -165,44 +166,19 @@
 }
 
 .mapCard {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
   flex: none;
   width: 210px;
-  aspect-ratio: 3 / 4;
-  border: 2px dashed #c6d8bd;
+  overflow: hidden;
+  border: 1px solid #dce9d6;
   border-radius: 18px;
   background: #f1f8ec;
-  color: #55705a;
 }
 
-.mapCardNumber {
-  position: absolute;
-  top: 16px;
-  left: 16px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: .08em;
-}
-
-.mapPlaceholder {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  padding: 16px;
-  font-size: 14px;
-}
-
-.mapPlaceholder svg {
-  width: 48px;
-  height: 48px;
-  stroke: currentColor;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 2;
+.mapImage {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .receiveSection {
@@ -233,20 +209,11 @@
 }
 
 .receiveImage {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
+  display: block;
   width: 100%;
   max-width: 640px;
-  aspect-ratio: 16 / 9;
+  height: auto;
   margin: 32px auto 0;
-  border: 2px dashed #c6d8bd;
-  border-radius: 18px;
-  background: #f1f8ec;
-  color: #55705a;
-  font-size: 14px;
 }
 
 .featureList {
@@ -263,6 +230,17 @@
   padding: 40px 0;
   border-top: 1px solid #dce9d6;
   text-align: left;
+}
+
+.previewFeature {
+  grid-template-columns: minmax(0, 1fr) 300px;
+}
+
+.previewImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
 }
 
 .featureCopy {
@@ -312,22 +290,6 @@
   color: #244d32;
   font-size: 13px;
   font-weight: 700;
-}
-
-.phonePlaceholder {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  aspect-ratio: 9 / 19;
-  padding: 20px;
-  border: 2px dashed #c6d8bd;
-  border-radius: 28px;
-  background: #f1f8ec;
-  color: #55705a;
-  font-size: 13px;
-  line-height: 1.5;
-  text-align: center;
 }
 
 .pricingSection,
@@ -473,12 +435,21 @@
   white-space: nowrap;
 }
 
+.planPrice {
+  margin: 28px 0 0;
+  color: #244d32;
+  font-size: clamp(28px, 4vw, 34px);
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+}
+
 .planAction {
   display: flex;
   align-items: center;
   justify-content: center;
   min-height: 56px;
-  margin-top: 28px;
+  margin-top: 16px;
   padding: 12px 16px;
   border: 1px solid #8fbe83;
   border-radius: 999px;
@@ -487,6 +458,12 @@
   font-size: 16px;
   font-weight: 700;
   text-align: center;
+  text-decoration: none;
+}
+
+.planAction:focus-visible {
+  outline: 3px solid #245e32;
+  outline-offset: 3px;
 }
 
 .planActionFeatured {
@@ -731,13 +708,17 @@
     padding: 32px 0;
   }
 
-  .featureCopy > p:not(.featureLabel) {
-    font-size: 15px;
+  .previewFeature {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .phonePlaceholder {
-    width: min(100%, 200px);
+  .previewImage {
+    width: min(100%, 300px);
     margin: 0 auto;
+  }
+
+  .featureCopy > p:not(.featureLabel) {
+    font-size: 15px;
   }
 
   .pricingSection,

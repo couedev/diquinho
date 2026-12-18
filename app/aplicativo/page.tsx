@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Heart } from "lucide-react";
 import { Mascot } from "../components/mascot";
+import { InstallPrompt } from "./install-prompt";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
   title: "Aplicativo | Diquinho",
   description: "Seu espaço para acompanhar o MEI de um jeito mais simples.",
+  manifest: "/aplicativo.webmanifest",
 };
 
 type IconName =
@@ -59,6 +61,7 @@ const navigation: { name: string; icon: IconName | "heart"; href?: string; curre
 export default function AplicativoPage() {
   return (
     <div className={styles.screen}>
+      <InstallPrompt />
       <header className={styles.header}>
         <div className={styles.brand}>
           <span className={styles.brandMascot}><Mascot /></span>

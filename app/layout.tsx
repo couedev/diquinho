@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { PwaRegistration } from "./components/pwa-registration";
+import { UtmifyCapture } from "./components/utmify-capture";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -39,7 +41,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         {children}
         <PwaRegistration />
+        <UtmifyCapture />
       </body>
+      <Script
+        src="https://cdn.utmify.com.br/scripts/utms/latest.js"
+        strategy="afterInteractive"
+        data-utmify-prevent-xcod-sck=""
+        data-utmify-prevent-subids=""
+      />
     </html>
   );
 }

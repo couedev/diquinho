@@ -4,10 +4,32 @@ import { useState, useSyncExternalStore, type MouseEvent } from "react";
 import Image from "next/image";
 import "../shinne.css";
 import { QUIZ_STORAGE_KEY, type QuizAnswers } from "../quiz/quiz-data";
+import { appendCampaignParams, campaignParamsFromSearch, UTMIFY_STORAGE_KEY } from "../../lib/utmify";
 import { getOfferCopy } from "./offer-copy";
 import styles from "./page.module.css";
 
-const mapSlots = [1, 2, 3, 4];
+const priceOptions = {
+  basic: [
+    { label: "R$ 17,00", href: "https://pay.sereja.com.br/checkout/0HzN4Pzy" },
+    { label: "R$ 10,00", href: "https://pay.sereja.com.br/checkout/0HzN4Pzy?p=oferta10" },
+  ],
+  complete: [
+    { label: "R$ 37,00", href: "https://pay.sereja.com.br/checkout/0HzN4Pzy?p=oferta37" },
+    { label: "R$ 27,00", href: "https://pay.sereja.com.br/checkout/0HzN4Pzy?p=oferta27" },
+  ],
+} as const;
+const priceSelectionKey = "diquinho:offer-prices:v1";
+let inMemoryPriceSelection: string | null = null;
+
+const carouselSlides = [
+  { src: "/carrossel/carr-mei-01.png", alt: "Mapa visual sobre o que muda para o MEI em 2027", width: 438, height: 795 },
+  { src: "/carrossel/carr-mei-02.png", alt: "Mapa visual sobre o teto de faturamento do MEI em 2027", width: 434, height: 789 },
+  { src: "/carrossel/carr-mei-03.png", alt: "Mapa visual sobre a contratação de dois funcionários pelo MEI", width: 433, height: 783 },
+  { src: "/carrossel/carr-mei-04.png", alt: "Mapa visual sobre split payment e o DAS do MEI", width: 435, height: 744 },
+  { src: "/carrossel/carr-mei-06.png", alt: "Mapa visual sobre IBS e CBS no DAS do MEI", width: 441, height: 820 },
+  { src: "/carrossel/carr-mei-07.png", alt: "Mapa visual sobre o suposto cadastro do Pix MEI", width: 434, height: 783 },
+  { src: "/carrossel/carr-mei-08.png", alt: "Mapa visual sobre as regras do MEI Caminhoneiro", width: 438, height: 797 },
+];
 const basicBenefits = [
   "Mais de 60 mapas visuais sobre o MEI",
   "Explicações simples sobre as mudanças de 2027",
@@ -60,6 +82,21 @@ function scrollToPlans(event: MouseEvent<HTMLAnchorElement>) {
   });
 }
 
+function tagCheckoutLink(event: MouseEvent<HTMLAnchorElement>) {
+  let campaign = campaignParamsFromSearch(window.location.search);
+  if (!campaign) {
+    try {
+      campaign = sessionStorage.getItem(UTMIFY_STORAGE_KEY) ?? "";
+    } catch {
+      // O link de checkout continua acessível sem armazenamento.
+    }
+  }
+
+  if (campaign) {
+    event.currentTarget.href = appendCampaignParams(event.currentTarget.href, campaign);
+  }
+}
+
 function subscribeToQuiz(onChange: () => void) {
   window.addEventListener("storage", onChange);
   return () => window.removeEventListener("storage", onChange);
@@ -74,6 +111,40 @@ function getStoredQuiz() {
 }
 
 function getServerQuiz() {
+  return null;
+}
+
+function getStoredPriceSelection() {
+  try {
+    const stored = localStorage.getItem(priceSelectionKey);
+    if (stored && /^[01]:[01]$/.test(stored)) return stored;
+  } catch {
+    // O sorteio continua funcionando quando o armazenamento está indisponível.
+  }
+  return inMemoryPriceSelection;
+}
+
+function subscribeToPriceSelection(onChange: () => void) {
+  const handleStorage = (event: StorageEvent) => {
+    if (event.key === priceSelectionKey) onChange();
+  };
+  window.addEventListener("storage", handleStorage);
+
+  if (!getStoredPriceSelection()) {
+    const selection = `${Math.floor(Math.random() * 2)}:${Math.floor(Math.random() * 2)}`;
+    inMemoryPriceSelection = selection;
+    try {
+      localStorage.setItem(priceSelectionKey, selection);
+    } catch {
+      // Mantém o valor durante esta visita mesmo sem armazenamento.
+    }
+    onChange();
+  }
+
+  return () => window.removeEventListener("storage", handleStorage);
+}
+
+function getServerPriceSelection() {
   return null;
 }
 
@@ -100,6 +171,9 @@ function parseQuizAnswers(stored: string | null): QuizAnswers {
 export default function OfertaPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const storedQuiz = useSyncExternalStore(subscribeToQuiz, getStoredQuiz, getServerQuiz);
+  const priceSelection = useSyncExternalStore(subscribeToPriceSelection, getStoredPriceSelection, getServerPriceSelection);
+  const basicPrice = priceSelection ? priceOptions.basic[Number(priceSelection[0])] : null;
+  const completePrice = priceSelection ? priceOptions.complete[Number(priceSelection[2])] : null;
   const answers = parseQuizAnswers(storedQuiz);
   const copy = getOfferCopy(answers);
 
@@ -144,17 +218,16 @@ export default function OfertaPage() {
           <div className={styles.mapTrack}>
             {[false, true].map((duplicate) => (
               <ul className={styles.mapSet} aria-hidden={duplicate} key={String(duplicate)}>
-                {mapSlots.map((number) => (
-                  <li className={styles.mapCard} key={number}>
-                    <span className={styles.mapCardNumber}>MAPA {String(number).padStart(2, "0")}</span>
-                    <span className={styles.mapPlaceholder}>
-                      <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-                        <rect x="5" y="8" width="38" height="32" rx="4" />
-                        <circle cx="17" cy="19" r="3" />
-                        <path d="m9 34 11-10 7 6 6-5 6 9" />
-                      </svg>
-                      Imagem do mapa {String(number).padStart(2, "0")}
-                    </span>
+                {carouselSlides.map((slide) => (
+                  <li className={styles.mapCard} key={slide.src}>
+                    <Image
+                      src={slide.src}
+                      alt={duplicate ? "" : slide.alt}
+                      width={slide.width}
+                      height={slide.height}
+                      sizes="(max-width: 600px) 180px, 210px"
+                      className={styles.mapImage}
+                    />
                   </li>
                 ))}
               </ul>
@@ -170,17 +243,17 @@ export default function OfertaPage() {
           Pesquise por <strong>DAS</strong>, <strong>nota fiscal</strong> e <strong>prazos</strong>. Tudo atualizado para 2027.
         </p>
 
-        <div className={styles.receiveImage} role="img" aria-label="Espaço reservado para uma imagem dos mapas no aplicativo">
-          <svg className={styles.mediaIcon} aria-hidden="true" fill="none" viewBox="0 0 64 64">
-            <rect x="8" y="12" width="48" height="40" rx="6" />
-            <circle cx="23" cy="26" r="4" />
-            <path d="m12 45 13-13 10 9 8-7 9 10" />
-          </svg>
-          <span>Espaço para imagem dos mapas</span>
-        </div>
+        <Image
+          src="/carrossel-diquinho.webp"
+          alt="Prévia dos mapas visuais do Diquinho para MEI"
+          width={1774}
+          height={887}
+          className={styles.receiveImage}
+          sizes="(max-width: 640px) 100vw, 640px"
+        />
 
         <div className={styles.featureList}>
-          <article className={styles.feature}>
+          <article className={`${styles.feature} ${styles.previewFeature}`}>
             <div className={styles.featureCopy}>
               <p className={styles.featureLabel}>Calculadora Limite do MEI</p>
               <h3>Quanto ainda cabe no meu limite?</h3>
@@ -190,16 +263,16 @@ export default function OfertaPage() {
               <p className={styles.areaLabel}>{copy.area.label}</p>
               <span className={styles.featureBadge}>No plano Completo</span>
             </div>
-            <div
-              className={styles.phonePlaceholder}
-              role="img"
-              aria-label="Espaço reservado para print da calculadora com uma venda simulada"
-            >
-              <span>Print da calculadora<br />com venda simulada</span>
-            </div>
+            <Image
+              src="/diquinho-calculadora-2027.webp"
+              alt="Tela da calculadora Limite do MEI com uma venda simulada"
+              width={1122}
+              height={1402}
+              className={styles.previewImage}
+            />
           </article>
 
-          <article className={styles.feature}>
+          <article className={`${styles.feature} ${styles.previewFeature}`}>
             <div className={styles.featureCopy}>
               <p className={styles.featureLabel}>Calendário MEI</p>
               <h3>Quando vence meu próximo DAS?</h3>
@@ -207,13 +280,13 @@ export default function OfertaPage() {
                 Abra o calendário e veja de cara a data do próximo pagamento e a qual mês a guia se refere.
               </p>
             </div>
-            <div
-              className={styles.phonePlaceholder}
-              role="img"
-              aria-label="Espaço reservado para print do calendário com o próximo vencimento em destaque"
-            >
-              <span>Print do calendário<br />com próximo vencimento</span>
-            </div>
+            <Image
+              src="/calendario.webp"
+              alt="Tela do Calendário MEI com o próximo vencimento do DAS em destaque"
+              width={1122}
+              height={1402}
+              className={styles.previewImage}
+            />
           </article>
         </div>
       </section>
@@ -229,7 +302,12 @@ export default function OfertaPage() {
                 <li key={benefit}><span className={styles.planCheck} aria-hidden="true">✓</span><span>{benefit}</span></li>
               ))}
             </ul>
-            <span className={styles.planAction}>Quero o Básico</span>
+            <p className={styles.planPrice} aria-live="polite">{basicPrice?.label ?? "\u00a0"}</p>
+            {basicPrice ? (
+              <a className={styles.planAction} href={basicPrice.href} onClick={tagCheckoutLink}>Quero o Básico</a>
+            ) : (
+              <span className={styles.planAction}>Quero o Básico</span>
+            )}
             <p className={styles.planAccess}>Acesso vitalício</p>
           </article>
 
@@ -254,9 +332,16 @@ export default function OfertaPage() {
                 </li>
               ))}
             </ul>
-            <span className={`${styles.planAction} ${styles.planActionFeatured} shine-button`}>
-              <span className="shine-button__text">Quero o Completo</span>
-            </span>
+            <p className={styles.planPrice} aria-live="polite">{completePrice?.label ?? "\u00a0"}</p>
+            {completePrice ? (
+              <a className={`${styles.planAction} ${styles.planActionFeatured} shine-button`} href={completePrice.href} onClick={tagCheckoutLink}>
+                <span className="shine-button__text">Quero o Completo</span>
+              </a>
+            ) : (
+              <span className={`${styles.planAction} ${styles.planActionFeatured} shine-button`}>
+                <span className="shine-button__text">Quero o Completo</span>
+              </span>
+            )}
             <p className={styles.planAccess}>Acesso vitalício</p>
           </article>
         </div>
