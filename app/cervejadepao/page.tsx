@@ -21,6 +21,7 @@ const completeBenefits = [
   "Vídeos rápidos das receitas",
   "Vídeos feitos por outras pessoas",
   "Receitas premium para variar cor e sabor",
+  "Receitas com frutas para criar novos sabores",
   "Opções para criar uma bebida mais escura",
   "Mais ideias para servir aos amigos e à família",
 ];
@@ -89,6 +90,13 @@ export default function CervejaDePaoPage() {
           <h2 id="results-heading">No Completo, você também recebe vídeos rápidos das receitas</h2>
           <p className={styles.sectionLead}>Acompanhe cada preparo de um jeito simples e veja como ficaram as receitas feitas por outras pessoas.</p>
           <MediaCarousel label="Vídeos rápidos das receitas" kind="recipeVideo" count={4} />
+        </section>
+
+        <section className={styles.section} aria-labelledby="fruit-heading">
+          <span className={styles.sectionLabel}>MAIS SABORES NO COMPLETO</span>
+          <h2 id="fruit-heading">Cervejas com frutas para surpreender ainda mais</h2>
+          <p className={styles.sectionLead}>Explore receitas com frutas e imagine novas versões para servir aos amigos e à família. Aqui entrarão as fotos de cada preparo.</p>
+          <MediaCarousel label="Receitas de cervejas com frutas" kind="fruit" count={4} />
         </section>
 
         <section className={styles.receiveSection} aria-labelledby="receive-heading">

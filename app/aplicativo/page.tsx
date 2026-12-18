@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
 import { ArrowRight, Beer, BookOpen, Play, Video } from "lucide-react";
-import { InstallPrompt } from "./install-prompt";
+import { AppShell } from "./app-shell";
+import { kvassClassicRecipe } from "./receitas/recipe-data";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -11,17 +14,7 @@ export const metadata: Metadata = {
 
 export default function AplicativoPage() {
   return (
-    <div className={styles.screen} id="inicio">
-      <InstallPrompt />
-
-      <header className={styles.header}>
-        <div className={styles.brand}>
-          <span className={styles.brandIcon}><Beer size={24} strokeWidth={1.8} aria-hidden="true" /></span>
-          <span>Cerveja de Pão<span className={styles.brandPeriod}>.</span></span>
-        </div>
-      </header>
-
-      <main className={styles.main}>
+    <AppShell id="inicio">
         <div className={styles.greeting}>
           <span className={styles.eyebrow}>SEU ESPAÇO DE RECEITAS</span>
           <h1>Que tal começar sua bebida russa de pão?</h1>
@@ -46,20 +39,20 @@ export default function AplicativoPage() {
           </div>
           <p className={styles.sectionIntro}>Escolha por onde começar e siga as etapas no seu ritmo.</p>
           <div className={styles.contentList}>
-            <article className={styles.contentCard}>
-              <div className={styles.recipePlaceholder} role="img" aria-label="Espaço reservado para imagem da receita principal">✦</div>
+            <Link className={styles.contentCard} href={`/aplicativo/receitas/${kvassClassicRecipe.slug}`}>
+              <Image className={styles.recipeThumbnail} src={kvassClassicRecipe.coverImage.src} alt="" width={kvassClassicRecipe.coverImage.width} height={kvassClassicRecipe.coverImage.height} unoptimized />
               <div className={styles.cardCopy}>
                 <span className={styles.cardTag}>RECEITA PRINCIPAL</span>
-                <h3>Bebida russa de pão</h3>
-                <p>Espaço para o preparo passo a passo.</p>
+                <h3>{kvassClassicRecipe.title}</h3>
+                <p>Abrir passo a passo</p>
               </div>
-            </article>
+            </Link>
             <article className={styles.contentCard}>
               <div className={styles.recipePlaceholder} role="img" aria-label="Espaço reservado para imagem das receitas premium">✦</div>
               <div className={styles.cardCopy}>
                 <span className={styles.cardTag}>PLANO COMPLETO</span>
                 <h3>Receitas premium</h3>
-                <p>Espaço para variações de cor e sabor.</p>
+                <p>Espaço para variações de cor, sabor e receitas com frutas.</p>
               </div>
             </article>
           </div>
@@ -89,13 +82,6 @@ export default function AplicativoPage() {
             </article>
           </div>
         </section>
-      </main>
-
-      <nav className={styles.navigation} aria-label="Navegação principal">
-        <a href="#inicio" className={styles.navItem}><Beer size={19} aria-hidden="true" /><span>Início</span></a>
-        <a href="#receitas" className={styles.navItem}><BookOpen size={19} aria-hidden="true" /><span>Receitas</span></a>
-        <a href="#videos" className={styles.navItem}><Video size={19} aria-hidden="true" /><span>Vídeos</span></a>
-      </nav>
-    </div>
+    </AppShell>
   );
 }

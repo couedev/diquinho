@@ -47,6 +47,7 @@ export function BasicPlanAction() {
           <li><Check size={18} strokeWidth={3} aria-hidden="true" /> Vídeos rápidos das receitas</li>
           <li><Check size={18} strokeWidth={3} aria-hidden="true" /> Vídeos feitos por outras pessoas</li>
           <li><Check size={18} strokeWidth={3} aria-hidden="true" /> Receitas premium com variações de cor e sabor</li>
+          <li><Check size={18} strokeWidth={3} aria-hidden="true" /> Receitas com frutas</li>
         </ul>
         <a className={`${styles.primaryButton} ${styles.upsellPrimary}`} href={upsellCheckout} onClick={tagCheckoutLink}><span>SIM, QUERO O COMPLETO POR R$ 17</span></a>
         <a className={styles.upsellBasic} href={basicCheckout} onClick={tagCheckoutLink}>Quero o de R$ 10 mesmo</a>

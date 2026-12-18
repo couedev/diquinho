@@ -134,7 +134,11 @@
   border: 1px solid #e9d6aa;
   border-radius: 16px;
   background: #fffefa;
+  color: inherit;
+  text-decoration: none;
 }
+
+a.contentCard:hover { border-color: #c99a31; background: #fff8e7; }
 
 .recipePlaceholder,
 .videoPlaceholder {
@@ -146,6 +150,15 @@
 }
 
 .recipePlaceholder { width: 84px; height: 84px; border-radius: 11px; font-size: 25px; }
+
+.recipeThumbnail {
+  display: block;
+  width: 84px;
+  height: 84px;
+  border-radius: 11px;
+  background: #fff0c6;
+  object-fit: contain;
+}
 
 .cardCopy h3,
 .videoCard h3 {
@@ -197,6 +210,7 @@
 }
 
 .featureButton:focus-visible,
+.contentCard:focus-visible,
 .navItem:focus-visible { outline: 3px solid #8c5c00; outline-offset: 3px; }
 
 @media (max-width: 350px) {
@@ -204,4 +218,5 @@
   .feature { padding: 18px; }
   .contentCard { grid-template-columns: 72px minmax(0, 1fr); }
   .recipePlaceholder { width: 72px; height: 72px; }
+  .recipeThumbnail { width: 72px; height: 72px; }
 }

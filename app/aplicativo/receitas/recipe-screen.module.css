@@ -1,0 +1,265 @@
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 18px;
+  color: #825607;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.backLink:hover { text-decoration: underline; }
+.backLink:focus-visible { outline: 3px solid #8c5c00; outline-offset: 3px; }
+
+.draftNotice {
+  margin-bottom: 18px;
+  padding: 12px 14px;
+  border: 1px solid #e8c981;
+  border-radius: 12px;
+  background: #fff3d3;
+  color: #694813;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.recipe { min-width: 0; }
+
+.hero {
+  min-width: 0;
+  padding: 20px 18px 12px;
+  border: 1px solid #ead6a9;
+  border-radius: 20px;
+  background: #fffefa;
+}
+
+.eyebrow {
+  color: #9a6508;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .1em;
+}
+
+.hero h1 {
+  margin: 10px 0 0;
+  color: #3f2a0a;
+  font-size: clamp(25px, 7vw, 31px);
+  font-weight: 800;
+  line-height: 1.17;
+  letter-spacing: -.4px;
+  text-wrap: balance;
+}
+
+.hero > p {
+  margin: 12px 0 0;
+  color: #6d5941;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.coverFigure {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  margin: 18px 0 12px;
+  padding: 4px;
+  border-radius: 16px;
+  background: radial-gradient(circle, #fff0c6, #fff9e9 66%);
+}
+
+.coverImage,
+.stepImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.stats {
+  display: grid;
+  gap: 0;
+  margin: 0;
+}
+
+.statRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 42px;
+  padding: 8px 0;
+  border-top: 1px solid #f0e2c6;
+}
+
+.statRow dt {
+  min-width: 0;
+  color: #715a3d;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.statRow dd {
+  flex: none;
+  min-width: 46px;
+  margin: 0;
+  color: #4f3510;
+  font-size: 12px;
+  font-weight: 800;
+  text-align: right;
+}
+
+.section { margin-top: 32px; }
+
+.section h2 {
+  margin: 0;
+  color: #4f3510;
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.sectionIntro {
+  margin: 8px 0 16px;
+  color: #715a3d;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.ingredientList,
+.stepList {
+  display: grid;
+  gap: 9px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ingredientRow {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  align-items: center;
+  gap: 2px 12px;
+  min-height: 58px;
+  padding: 12px 14px;
+  border: 1px solid #ead6a9;
+  border-radius: 13px;
+  background: #fffefa;
+  cursor: pointer;
+}
+
+.ingredientRow:focus-within { outline: 3px solid #8c5c00; outline-offset: 2px; }
+
+.ingredientRow input {
+  grid-row: 1 / span 2;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: #a67415;
+  cursor: pointer;
+}
+
+.ingredientText {
+  min-width: 0;
+  color: #4f3510;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.ingredientQuantity {
+  grid-column: 2;
+  color: #78644a;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.ingredientRow input:checked ~ .ingredientText {
+  color: #8e816f;
+  text-decoration: line-through;
+}
+
+.stepList { gap: 14px; }
+
+.stepCard {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid #ead6a9;
+  border-radius: 17px;
+  background: #fffefa;
+}
+
+.stepHeading { display: flex; align-items: center; gap: 10px; }
+
+.stepNumber {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #fff0c6;
+  color: #8b5b07;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.stepHeading h3 {
+  min-width: 0;
+  margin: 0;
+  color: #4f3510;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.stepInstruction,
+.stepTip {
+  margin: 12px 0 0;
+  color: #614f38;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.stepTip {
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: #fff3d3;
+  font-size: 13px;
+}
+
+.stepFigure {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  margin: 14px 0 0;
+  padding: 4px;
+  border-radius: 13px;
+  background: #fff8e8;
+}
+
+.consumptionNote {
+  margin-top: 32px;
+  padding: 16px;
+  border: 1px solid #e7dcc4;
+  border-radius: 14px;
+  background: #f9f4e9;
+}
+
+.consumptionNote h2 {
+  margin: 0;
+  color: #604c32;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.consumptionNote p {
+  margin: 7px 0 0;
+  color: #78644a;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+@media (max-width: 350px) {
+  .hero { padding: 18px 14px 10px; }
+  .stepCard { padding: 14px; }
+}
