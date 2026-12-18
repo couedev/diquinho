@@ -52,7 +52,15 @@ export default function AplicativoPage() {
               <div className={styles.cardCopy}>
                 <span className={styles.cardTag}>PLANO COMPLETO</span>
                 <h3>Receitas premium</h3>
-                <p>Espaço para variações de cor, sabor e receitas com frutas.</p>
+                <p>Espaço para variações de cor e sabor.</p>
+              </div>
+            </article>
+            <article className={styles.contentCard}>
+              <div className={styles.recipePlaceholder} role="img" aria-label="Espaço reservado para imagem das receitas com frutas e legumes">✦</div>
+              <div className={styles.cardCopy}>
+                <span className={styles.cardTag}>PLANO COMPLETO</span>
+                <h3>Receitas com frutas e legumes</h3>
+                <p>Espaço para novas versões com frutas e legumes.</p>
               </div>
             </article>
           </div>
