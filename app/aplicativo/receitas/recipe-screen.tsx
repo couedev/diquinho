@@ -38,12 +38,14 @@ export function RecipeScreen({ recipe }: { recipe: Recipe }) {
 
       <article className={styles.recipe}>
         <header className={styles.hero}>
-          <span className={styles.eyebrow}>RECEITA PRINCIPAL</span>
+          <span className={styles.eyebrow}>{recipe.label}</span>
           <h1>{recipe.title}</h1>
           <p>{recipe.description}</p>
-          <figure className={styles.coverFigure}>
-            <Illustration image={recipe.coverImage} className={styles.coverImage} />
-          </figure>
+          {recipe.coverImage && (
+            <figure className={styles.coverFigure}>
+              <Illustration image={recipe.coverImage} className={styles.coverImage} />
+            </figure>
+          )}
           <dl className={styles.stats}>
             {stats.map((stat) => (
               <div className={styles.statRow} key={stat.label}>
@@ -96,6 +98,11 @@ export function RecipeScreen({ recipe }: { recipe: Recipe }) {
           <h2 id="consumption-heading">Nota de consumo</h2>
           <p>{recipe.consumptionNote}</p>
         </aside>
+        {recipe.source && (
+          <p className={styles.sourceNote}>
+            Receita adaptada de <a href={recipe.source.url} target="_blank" rel="noopener noreferrer">{recipe.source.label}</a>.
+          </p>
+        )}
       </article>
     </AppShell>
   );

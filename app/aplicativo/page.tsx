@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Beer, BookOpen, Play, Video } from "lucide-react";
+import { Apple, ArrowRight, Beer, BookOpen, Play, Sprout, Video } from "lucide-react";
 import { AppShell } from "./app-shell";
-import { kvassClassicRecipe } from "./receitas/recipe-data";
+import { kvassAppleRecipe, kvassBeetRecipe, kvassBerryRecipe, kvassClassicRecipe, kvassDarkRecipe } from "./receitas/recipe-data";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -40,29 +40,33 @@ export default function AplicativoPage() {
           <p className={styles.sectionIntro}>Escolha por onde começar e siga as etapas no seu ritmo.</p>
           <div className={styles.contentList}>
             <Link className={styles.contentCard} href={`/aplicativo/receitas/${kvassClassicRecipe.slug}`}>
-              <Image className={styles.recipeThumbnail} src={kvassClassicRecipe.coverImage.src} alt="" width={kvassClassicRecipe.coverImage.width} height={kvassClassicRecipe.coverImage.height} unoptimized />
+              {kvassClassicRecipe.coverImage && <Image className={styles.recipeThumbnail} src={kvassClassicRecipe.coverImage.src} alt="" width={kvassClassicRecipe.coverImage.width} height={kvassClassicRecipe.coverImage.height} unoptimized />}
               <div className={styles.cardCopy}>
                 <span className={styles.cardTag}>RECEITA PRINCIPAL</span>
                 <h3>{kvassClassicRecipe.title}</h3>
                 <p>Abrir passo a passo</p>
               </div>
             </Link>
-            <article className={styles.contentCard}>
-              <div className={styles.recipePlaceholder} role="img" aria-label="Espaço reservado para imagem das receitas premium">✦</div>
+            <h3 className={styles.groupHeading}>Receitas premium</h3>
+            <Link className={styles.contentCard} href={`/aplicativo/receitas/${kvassDarkRecipe.slug}`}>
+              <div className={`${styles.recipePlaceholder} ${styles.darkRecipeBadge}`} aria-hidden="true"><Beer size={28} /></div>
               <div className={styles.cardCopy}>
                 <span className={styles.cardTag}>PLANO COMPLETO</span>
-                <h3>Receitas premium</h3>
-                <p>Espaço para variações de cor e sabor.</p>
+                <h4>{kvassDarkRecipe.title}</h4>
+                <p>Abrir passo a passo</p>
               </div>
-            </article>
-            <article className={styles.contentCard}>
-              <div className={styles.recipePlaceholder} role="img" aria-label="Espaço reservado para imagem das receitas com frutas e legumes">✦</div>
-              <div className={styles.cardCopy}>
-                <span className={styles.cardTag}>PLANO COMPLETO</span>
-                <h3>Receitas com frutas e legumes</h3>
-                <p>Espaço para novas versões com frutas e legumes.</p>
-              </div>
-            </article>
+            </Link>
+            <h3 className={styles.groupHeading}>Receitas com frutas e legumes</h3>
+            {[kvassAppleRecipe, kvassBerryRecipe, kvassBeetRecipe].map((recipe) => (
+              <Link className={styles.contentCard} href={`/aplicativo/receitas/${recipe.slug}`} key={recipe.slug}>
+                <div className={`${styles.recipePlaceholder} ${recipe.slug === kvassBeetRecipe.slug ? styles.beetRecipeBadge : styles.fruitRecipeBadge}`} aria-hidden="true">{recipe.label === "LEGUMES" ? <Sprout size={28} /> : <Apple size={28} />}</div>
+                <div className={styles.cardCopy}>
+                  <span className={styles.cardTag}>PLANO COMPLETO · {recipe.label}</span>
+                  <h4>{recipe.title}</h4>
+                  <p>Abrir passo a passo</p>
+                </div>
+              </Link>
+            ))}
           </div>
         </section>
 

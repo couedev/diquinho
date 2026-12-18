@@ -274,6 +274,16 @@
   line-height: 1.5;
 }
 
+.sourceNote {
+  margin: 16px 2px 0;
+  color: #78644a;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.sourceNote a { color: #825607; font-weight: 700; }
+.sourceNote a:focus-visible { outline: 3px solid #8c5c00; outline-offset: 2px; }
+
 @media (max-width: 350px) {
   .hero { padding: 18px 14px 10px; }
   .stepCard { padding: 14px; }
