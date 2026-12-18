@@ -184,19 +184,15 @@ export default function OfertaPage() {
         {copy.knowledge.subtitle}
       </p>
 
-      <div className={styles.media}>
-        <svg
-          aria-hidden="true"
-          fill="none"
-          viewBox="0 0 64 64"
-          className={styles.mediaIcon}
-        >
-          <rect x="8" y="12" width="48" height="40" rx="6" />
-          <circle cx="23" cy="26" r="4" />
-          <path d="m12 45 13-13 10 9 8-7 9 10" />
-        </svg>
-        <span>Espaço para imagem ou vídeo do app</span>
-      </div>
+      <Image
+        src="/Diquinho MEI digital toolkit showcase.webp"
+        alt="Prévia do Diquinho com guias visuais, calculadora e calendário MEI"
+        width={1672}
+        height={941}
+        sizes="(max-width: 672px) calc(100vw - 32px), 640px"
+        preload
+        className={styles.media}
+      />
 
       <a className={`${styles.button} shine-button`} href="#planos" onClick={scrollToPlans}>
         <span className="shine-button__text">QUERO ME ATUALIZAR</span>
