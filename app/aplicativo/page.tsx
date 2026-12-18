@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Apple, ArrowRight, Beer, BookOpen, Sprout, Video } from "lucide-react";
+import { Apple, ArrowRight, Beer, BookOpen, Play, Sprout, Video } from "lucide-react";
 import { AppShell } from "./app-shell";
 import { kvassAppleRecipe, kvassBeetRecipe, kvassBerryRecipe, kvassClassicRecipe, kvassDarkRecipe } from "./receitas/recipe-data";
-import { VideoGallery } from "./video-gallery";
+import { appVideos } from "./video-data";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -79,8 +79,18 @@ export default function AplicativoPage() {
               <h2 id="videos-heading">Vídeos</h2>
             </div>
           </div>
-          <p className={styles.sectionIntro}>Assista aos vídeos selecionados no TikTok e no YouTube Shorts. Deslize para ver todos.</p>
-          <VideoGallery />
+          <p className={styles.sectionIntro}>Assista aos vídeos em uma tela só. Arraste para passar de um preparo para o próximo.</p>
+          <Link className={styles.videoEntry} href="/aplicativo/videos">
+            <span className={styles.videoEntryCover}>
+              <Image src={appVideos[0].poster} alt="" fill sizes="100px" />
+              <span className={styles.videoEntryPlay}><Play size={20} fill="currentColor" aria-hidden="true" /></span>
+            </span>
+            <span className={styles.videoEntryCopy}>
+              <strong>Assistir vídeos</strong>
+              <span>{appVideos.length} vídeos para explorar</span>
+              <span className={styles.videoEntryAction}>Abrir vídeos <ArrowRight size={16} aria-hidden="true" /></span>
+            </span>
+          </Link>
         </section>
     </AppShell>
   );

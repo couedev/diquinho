@@ -3,7 +3,15 @@ export type AppVideo = {
   platform: "tiktok" | "youtube";
   creator: string;
   title: string;
+  poster: string;
 };
+
+const pngPosters = new Set([
+  "7558106676168002829",
+  "7465648430782926085",
+  "7679172915752930573",
+  "7598624402267213078",
+]);
 
 const tiktokVideos: AppVideo[] = [
   { id: "7400852686901366022", creator: "@emanoelr2d2" },
@@ -27,6 +35,7 @@ const tiktokVideos: AppVideo[] = [
   creator,
   platform: "tiktok",
   title: `Vídeo de ${creator}`,
+  poster: `/videos/${id}.${pngPosters.has(id) ? "png" : "jpg"}`,
 }));
 
 const youtubeVideos: AppVideo[] = [
@@ -42,9 +51,10 @@ const youtubeVideos: AppVideo[] = [
   creator,
   title,
   platform: "youtube",
+  poster: `/videos/${id}.jpg`,
 }));
 
-export const appVideoGroups = [
-  { id: "tiktok", title: "TikTok", videos: tiktokVideos },
-  { id: "youtube", title: "YouTube Shorts", videos: youtubeVideos },
-] as const;
+export const appVideos: AppVideo[] = youtubeVideos.flatMap((video, index) => [
+  video,
+  ...tiktokVideos.slice(index * 2, index * 2 + 2),
+]).concat(tiktokVideos.slice(youtubeVideos.length * 2));
